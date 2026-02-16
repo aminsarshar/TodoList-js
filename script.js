@@ -19,16 +19,34 @@ function addItem(e) {
     inputInvalid.innerText = "";
   }
 
+  addItemToDom(newItem);
+  addItemToStorage(newItem);
+  itemInput.value = "";
+
+  checkUi();
+}
+
+function addItemToDom(item) {
   const li = document.createElement("li");
   li.className = "list-item";
-  li.textContent = newItem;
+  li.textContent = item;
 
   const icon = createIcon("bi bi-x fs-5 text-danger");
   li.appendChild(icon);
   itemList.appendChild(li);
-  itemInput.value = "";
+}
 
-  checkUi();
+function addItemToStorage(item) {
+  let itemsFromStorage;
+
+  if(localStorage.getItem('items') === null){
+    itemsFromStorage = []
+  } else{
+    itemsFromStorage = JSON.parse(localStorage.getItem('items'));
+  }
+
+  itemsFromStorage.push(item);
+  localStorage.setItem("items", JSON.stringify(itemsFromStorage));
 }
 
 function createIcon(classes) {
@@ -75,8 +93,6 @@ function filterItems(e) {
     }
   });
 }
-
-
 
 // Event Listener
 itemForm.addEventListener("submit", addItem);
